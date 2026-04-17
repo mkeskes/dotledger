@@ -55,6 +55,16 @@ describe SortingRule do
         end
       end
 
+      context 'a list of tag names' do
+        before do
+          subject.tags = [tag1.name, tag2.name]
+        end
+
+        specify do
+          expect(subject.tag_ids).to eq [tag1.id, tag2.id]
+        end
+      end
+
       context 'an unexpected type' do
         specify do
           expect do
@@ -75,12 +85,24 @@ describe SortingRule do
     describe '.tag_list=' do
       subject { FactoryGirl.build :sorting_rule, tag_ids: [] }
 
-      before do
-        subject.tag_list = [tag1.name, tag2.name]
+      context 'a list of tag names' do
+        before do
+          subject.tag_list = [tag1.name, tag2.name]
+        end
+
+        specify do
+          expect(subject.tag_ids).to eq [tag1.id, tag2.id]
+        end
       end
 
-      specify do
-        expect(subject.tag_ids).to eq [tag1.id, tag2.id]
+      context 'a string of tag names' do
+        before do
+          subject.tag_list = 'First Tag, Second Tag'
+        end
+
+        specify do
+          expect(subject.tag_ids).to eq [tag1.id, tag2.id]
+        end
       end
     end
   end
